@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\caption{CIFAR-10 / ResNet-18 results (20 seeds, split 0). Values in parentheses belong to the component's own counterfactual. Det.: Holm-adjusted $p<0.05$.}
+\label{tab:cifar}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Component} & \textbf{Test acc.} & \textbf{Forget acc. (cf)} & \textbf{AUC, T1 (cf)} & \textbf{TPR, T2} & $\widehat{\mathrm{Adv}}$, T3 [95\% CI] & $p_{\mathrm{Holm}}$ & \textbf{Det.} \\
+\midrule
+Original (before request) & 0.725 & 1.000 (0.703) & 0.847 (0.493) & 0.67 & 1.00 [1.00, 1.00] & 0.000 & yes \\
+Exact teacher (retrained) & 0.714 & 0.707 (0.703) & 0.494 (0.493) & 0.05 & 0.15 [0.15, 0.50] & 0.983 & no \\
+SCRUB teacher & 0.668 & 0.781 (0.703) & 0.573 (0.493) & 0.16 & 0.95 [0.90, 1.00] & 0.000 & yes \\
+Stale student & 0.704 & 0.764 (0.693) & 0.534 (0.498) & 0.09 & 1.00 [1.00, 1.00] & 0.000 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
