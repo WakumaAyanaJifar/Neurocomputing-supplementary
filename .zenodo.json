@@ -1,0 +1,38 @@
+{
+  "title": "Code and data for: Beyond Single-Model Unlearning: A Tutorial on Learned-Information Persistence Across Cyber-Physical-Social-Thinking Spaces",
+  "description": "Code and data for the tutorial. Reproduces the digits, Fashion-MNIST, and CIFAR-10/ResNet-18 experiments (Tables 11-13 and Fig. 3), including the counterfactual construction, the SCRUB calibration, the bootstrap confidence intervals, and the Holm-adjusted tests. The CIFAR-10/ResNet-18 code and results are in cifar_persistence/; the digits and Fashion-MNIST code is in src/ and results/.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.1",
+  "creators": [
+    {
+      "name": "Ayana, Jifar Wakuma",
+      "affiliation": "University of Science and Technology Beijing"
+    },
+    {
+      "name": "Ding, Jianguo",
+      "affiliation": "Blekinge Institute of Technology"
+    },
+    {
+      "name": "Ning, Huansheng",
+      "affiliation": "University of Science and Technology Beijing"
+    }
+  ],
+  "keywords": [
+    "machine unlearning",
+    "learned-information persistence",
+    "cyber-physical-social-thinking",
+    "knowledge distillation",
+    "membership inference",
+    "CIFAR-10",
+    "ResNet-18"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/WakumaAyanaJifar/Neurocomputing-supplementary/tree/v1.0.1",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
