@@ -11,3 +11,4 @@ python src/persistence_v2.py --dataset fmnist --select > results/fmnist_select.t
 python src/persistence_v2.py --dataset fmnist --split 0 --seeds 10 > results/fmnist_split0.txt
 python src/make_tables_v2.py digits fmnist
 python src/make_figure_v2.py
+python src/bootstrap_cis.py

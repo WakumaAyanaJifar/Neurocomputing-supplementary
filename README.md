@@ -2,7 +2,7 @@
 
 Code and data for **Case G** of the tutorial
 
-> J. W. Ayana J.Ding,and H. Ning, "Beyond Single-Model Unlearning: A Tutorial on Learned-Information
+> J. W. Ayana, J. Ding, and H. Ning, "Beyond Single-Model Unlearning: A Tutorial on Learned-Information
 > Persistence Across Cyber-Physical-Social-Thinking Spaces," submitted to *Neurocomputing*, 2026.
 
 The experiment evaluates every component against **its own counterfactual**: the same pipeline
@@ -33,6 +33,10 @@ questions:
   teachers are detected on digits but not on Fashion-MNIST.
 - **Average attacks.** The average loss-threshold attack gives AUC 0.51–0.54 for components that
   clearly persist, and the counterfactual AUC is itself about 0.51–0.52.
+- **Uncertainty.** `results/bootstrap_cis.csv` gives 95% bootstrap confidence intervals and
+  Holm-adjusted p-values for every row (`src/bootstrap_cis.py`). At 20 seeds the two-sample KS
+  critical value at alpha = 0.05 is 0.43; at 10 seeds it is 0.61. The exactly retrained rows give
+  Adv 0.15-0.30 on digits and 0.30-0.40 on Fashion-MNIST, the empirical null band at these sample sizes.
 
 ## Repository layout
 
@@ -40,6 +44,7 @@ questions:
 src/
   persistence_v2.py   main experiment (--select for hyperparameter selection; --split, --seeds)
   make_tables_v2.py   LaTeX rows of the two result tables
+  bootstrap_cis.py    bootstrap CIs and Holm-adjusted tests (writes results/bootstrap_cis.csv)
   make_figure_v2.py   the figure (membership gap per seed, both data sets)
   export_data.py      writes digits.csv and the exact split indices
 data/
@@ -105,9 +110,26 @@ of retrained models. See `results/*_selected_hparams.json` and `results/*_select
 ## Limitations
 
 The models and data sets are small, and Fashion-MNIST was run on one split with condition B only.
-The approximate methods were tuned with one criterion. We did not run ResNet-18 on CIFAR-10: it
-needs many counterfactual models per arm, which was beyond our computing budget. To try it, swap
-the data loader and the `teacher_net`/`student_net` definitions in `src/persistence_v2.py`.
+The approximate methods were tuned with one criterion. The CIFAR-10/ResNet-18 replication is in
+`cifar_persistence/`; it uses a reduced protocol (10,000 training images, 60 epochs, one split),
+not the full 50,000-image recipe, and it is reported separately in Table 13 of the paper.
+
+## CIFAR-10 replication
+
+`cifar_persistence/` contains the ResNet-18 code for Table 13 of the paper. It uses CIFAR-10
+with 10,000 training images for `D`, 1,000 for `D_f`, 10,000 for `H`, and 10,000 for `R`;
+condition B only; 20 seeds; and a SCRUB calibration on seed 0. Every component is compared
+with its own counterfactual retrained on `D_r`.
+
+```bash
+cd cifar_persistence
+python3 -m pip install -r requirements.txt
+python3 cifar_persistence.py --smoke --synthetic --mode all --device cpu --out results/smoke
+bash run_cifar.sh
+```
+
+On Windows PowerShell, use `run_cifar.ps1` instead. The code writes `table.tex`,
+`summary.json`, `bootstrap.csv`, and the per-seed results.
 
 ## Data and licenses
 
