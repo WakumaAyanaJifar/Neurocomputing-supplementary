@@ -4,7 +4,7 @@
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "creators": [
     {
       "name": "Ayana, Jifar Wakuma",
@@ -31,7 +31,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/WakumaAyanaJifar/Neurocomputing-supplementary/tree/v1.0.2",
+      "identifier": "https://github.com/WakumaAyanaJifar/Neurocomputing-supplementary/tree/v1.0.3",
       "relation": "isSupplementTo",
       "scheme": "url"
     }
